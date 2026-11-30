@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>서버 요리 도감 - 오리진피아</title>
-    <!-- Tailwind CSS for modern layout utilities -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>서버 요리 도감 - 귀농 타이쿤</title>
+<!-- Tailwind CSS for modern layout utilities -->
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
         :root {
             --bg-color: #ffffff;
             --text-main: #1e293b;
@@ -53,8 +54,9 @@
         }
 
         .back-home:hover {
-            background-color: #f1f5f9;
-            color: var(--text-main);
+            background-color: #ecfdf5;
+            color: var(--primary-color);
+            border-color: var(--primary-border);
         }
 
         h1 {
@@ -64,13 +66,38 @@
             font-weight: 800;
             color: var(--text-main);
             letter-spacing: -1px;
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .subtitle {
             text-align: center;
             color: var(--text-sub);
-            margin-bottom: 35px;
+            margin-bottom: 20px;
             font-size: 1.05rem;
+        }
+
+        /* 검색바 영역 */
+        .search-container {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        .search-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 14px 20px;
+            font-size: 1.05em;
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            outline: none;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+        }
+        .search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
         }
 
         /* 카테고리 카드 스타일 */
@@ -110,7 +137,7 @@
         }
 
         .food-item {
-            position: relative; /* 툴팁 위치를 잡기 위한 기준 */
+            position: relative; 
             background: #ffffff;
             border: 1px solid var(--border-color);
             border-radius: 10px;
@@ -130,11 +157,11 @@
             color: var(--primary-color);
         }
 
-        /* 호버 시 나타나는 이미지 툴팁 스타일 (크기 제한 해제 및 원본 비율 유지) */
+        /* 호버 시 나타나는 이미지 툴팁 스타일 */
         .food-tooltip {
             display: none;
             position: absolute;
-            bottom: 115%; /* 아이템 위쪽에 띄움 */
+            bottom: 115%; 
             left: 50%;
             transform: translateX(-50%);
             background: #ffffff;
@@ -144,19 +171,50 @@
             padding: 6px;
             z-index: 50;
             pointer-events: none;
-            white-space: nowrap;
+            white-space: normal;
+            width: max-content;
+            max-width: min(340px, calc(100vw - 40px));
+            text-align: left;
         }
 
         .food-tooltip img {
             display: block;
-            max-width: 250px; /* 너무 클 경우에만 화면에 맞게 조절 (완전 원본을 원하시면 이 줄을 삭제하세요) */
-            height: auto;     /* 비율 유지 */
+            max-width: 250px; 
+            height: auto;     
             border-radius: 8px;
         }
 
-        /* 마우스 호버 시 툴팁 표시 */
         .food-item:hover .food-tooltip {
             display: block;
+        }
+
+
+        /* 사진 아래에 표시되는 한국어 재료 정보 */
+        .food-ingredients {
+            margin-top: 7px;
+            padding: 8px 9px 4px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 500;
+            line-height: 1.55;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .food-ingredients strong {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* 검색 결과 없음 메시지 */
+        #noResults {
+            display: none;
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 1.1rem;
+            padding: 40px 0;
+            font-weight: 600;
         }
 
         /* 모바일 반응형 */
@@ -166,147 +224,494 @@
             .category-card { padding: 20px; }
             .food-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
         }
+    
+
+        /* 재료 목록 아래에 표시되는 제작 방식 */
+        .food-method {
+            margin-top: 4px;
+            padding: 6px 9px 3px;
+            border-top: 1px solid var(--border-color);
+            color: var(--primary-color);
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+/* Shared MINEFARM GUIDE header + page layout */
+:root {
+  --ink:#26352b; --muted:#748077; --green:#315c43; --green-deep:#234432;
+  --green-soft:#eaf1e8; --cream:#f5f7f2; --paper:#fff; --line:#e7ece5;
+  --gold:#d6a85d; --shadow:0 18px 55px rgba(37,57,42,.08);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  min-height:100vh !important; margin:0 !important; padding:30px 20px 56px !important;
+  color:var(--ink) !important;
+  background:radial-gradient(ellipse at 10% 0%,rgba(217,231,207,.55),transparent 34rem),var(--cream) !important;
+  font-family:"Noto Sans KR","Segoe UI",sans-serif !important;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+.container { width:min(1100px,100%) !important; max-width:1100px !important; margin:0 auto !important; }
+.mf-site-header { margin:0 auto 24px; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+.mf-brand { display:flex; align-items:center; gap:10px; color:var(--green); text-decoration:none; flex-shrink:0; }
+.mf-brand-mark { display:grid; place-items:center; width:42px; height:42px; border:1px solid #dce7d8; border-radius:14px; background:#fff; font-size:21px; box-shadow:0 3px 12px rgba(37,57,42,.05); }
+.mf-brand strong { display:block; font-size:13px; font-weight:900; letter-spacing:.045em; line-height:1.3; }
+.mf-brand small { display:block; margin-top:3px; color:var(--muted); font-size:11px; font-weight:600; }
+.mf-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:7px; }
+.mf-nav a { display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding:6px 11px; border:1px solid var(--line); border-radius:999px; color:#59685d; background:rgba(255,255,255,.88); text-decoration:none; font-size:12px; font-weight:750; transition:.18s ease; }
+.mf-nav a:hover,.mf-nav a:focus-visible { color:var(--green-deep); border-color:#cbdacb; background:var(--green-soft); transform:translateY(-1px); outline:none; }
+.back-home { display:inline-flex !important; align-items:center; gap:8px; margin:0 0 20px !important; padding:9px 15px !important; border:1px solid var(--line) !important; border-radius:999px !important; color:var(--green) !important; background:#fff !important; box-shadow:0 3px 12px rgba(37,57,42,.04) !important; font-size:13px !important; font-weight:800 !important; text-decoration:none !important; }
+h1 { margin:0 0 14px !important; padding:34px 26px !important; border-radius:24px !important; color:#fff !important; background:radial-gradient(circle at 88% 15%,rgba(181,201,140,.28),transparent 17rem),linear-gradient(115deg,rgba(27,62,42,.98),rgba(54,102,67,.94)) !important; box-shadow:var(--shadow) !important; font-size:clamp(27px,5vw,40px) !important; font-weight:900 !important; line-height:1.25 !important; letter-spacing:-.055em !important; text-align:center !important; }
+.subtitle { margin:0 0 28px !important; color:var(--muted) !important; font-size:14px !important; line-height:1.7 !important; text-align:center !important; }
+.category-card,.section-card,.rule-card,.system-info-card,.footer-note,.card,.menu-card,.content-card,.content-card,.search-results-section {
+  border:1px solid var(--line) !important; border-radius:18px !important; background:#fff !important; box-shadow:0 8px 24px rgba(37,57,42,.045) !important;
+}
+.category-card:hover,.section-card:hover,.rule-card:hover,.card:hover { border-color:#cbdacb !important; box-shadow:0 12px 28px rgba(37,57,42,.075) !important; }
+.category-card h2,.section-card h2,.rule-card h2,.system-info-card h2,.card h2,.content-title { color:var(--green) !important; }
+.highlight-box,.highlight,.items-list,.formula-box { color:var(--green-deep) !important; background:var(--green-soft) !important; border-color:#d7e4d4 !important; }
+input:focus,select:focus,textarea:focus { border-color:#78977b !important; box-shadow:0 0 0 3px rgba(49,92,67,.12) !important; outline:none; }
+button.active,.tab-btn.active,.main-tab-button.active,.job-btn.active { background:var(--green) !important; border-color:var(--green) !important; color:#fff !important; }
+@media(max-width:760px) {
+ body { padding:20px 12px 40px !important; }
+ .mf-site-header { align-items:flex-start; flex-direction:column; gap:13px; margin-bottom:20px; }
+ .mf-nav { justify-content:flex-start; gap:6px; }
+ .mf-nav a { padding:6px 9px; font-size:11px; }
+ h1 { padding:27px 18px !important; }
+}
+
+</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Shared theme: aligned with index.html -->
+    <style id="index-theme">
+      :root {
+        --bg-color: #f5f7f2; --card-bg: #fff; --text-main: #26352b;
+        --text-sub: #748077; --border-color: #e7ece5; --primary-color: #315c43;
+        --primary-bg: #eaf1e8; --primary-border: #cbdacb; --accent-green: #315c43;
+        --green-deep: #234432; --gold: #d6a85d;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: "Noto Sans KR", sans-serif !important; color: var(--text-main) !important;
+        background: radial-gradient(ellipse at 10% 0%, rgba(217,231,207,.55), transparent 34rem), var(--bg-color) !important;
+        line-height: 1.65; -webkit-font-smoothing: antialiased; padding: 30px 0 56px !important;
+      }
+      .container {
+        width: min(1080px, calc(100% - 40px)) !important;
+        max-width: 1080px !important; margin: 0 auto !important;
+      }
+      .back-home {
+        display: inline-flex !important; align-items: center; gap: 8px;
+        color: var(--text-sub) !important; background: #fff !important;
+        border: 1px solid var(--border-color) !important; border-radius: 999px !important;
+        padding: 9px 16px !important; margin: 0 0 18px !important;
+        box-shadow: 0 2px 8px rgba(37,57,42,.04) !important;
+        font-size: 13px !important; font-weight: 700 !important; transition: .2s ease;
+      }
+      .back-home:hover {
+        color: var(--primary-color) !important; background: var(--primary-bg) !important;
+        border-color: var(--primary-border) !important; transform: translateY(-1px);
+      }
+      .header-area h1, .container > h1 {
+        text-align: left !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+        background: linear-gradient(115deg, rgba(27,62,42,.98), rgba(54,102,67,.94)) !important;
+        border-radius: 22px 22px 0 0; padding: 32px 36px 7px !important; margin: 0 !important;
+        font-size: clamp(27px, 4vw, 38px) !important; line-height: 1.25;
+        font-weight: 900 !important; letter-spacing: -.045em !important;
+        box-shadow: 0 18px 40px rgba(37,57,42,.07);
+      }
+      .header-area .subtitle, .container > .subtitle {
+        text-align: left !important; color: rgba(255,255,255,.78) !important;
+        background: linear-gradient(115deg, rgba(27,62,42,.98), rgba(54,102,67,.94)) !important;
+        border-radius: 0 0 22px 22px; padding: 0 36px 28px !important;
+        margin: 0 0 30px !important; font-size: 14px !important;
+      }
+      .header-area { margin-bottom: 30px !important; }
+      input[type="text"], input[type="search"], .search-input {
+        color: var(--text-main) !important; background: #fff !important;
+        border: 1px solid var(--border-color) !important; border-radius: 13px !important;
+        box-shadow: 0 4px 14px rgba(37,57,42,.035) !important; outline: none;
+      }
+      input[type="text"]:focus, input[type="search"]:focus, .search-input:focus {
+        border-color: #8eaa91 !important; box-shadow: 0 0 0 4px rgba(49,92,67,.10) !important;
+      }
+      .menu-card, .content-card, .card, .category-card, .sub-section, .search-results-section, .formula-box {
+        border: 1px solid var(--border-color) !important; border-radius: 18px !important;
+        box-shadow: 0 10px 28px rgba(37,57,42,.045) !important;
+      }
+      .menu-card, .content-card, .card, .category-card, .sub-section, .search-results-section { background: #fff !important; }
+      .menu-card h2, .content-title, .category-card h2, .sub-section h2, .search-results-section h2 { color: var(--primary-color) !important; }
+      .job-btn, .tab-btn, .main-tab-button, .sub-tab-button { border-radius: 11px !important; transition: .2s ease; }
+      .job-btn.active, .tab-btn.active, .tab-btn:hover, .main-tab-button.active {
+        background: var(--primary-color) !important; color: #fff !important;
+        border-color: var(--primary-color) !important; box-shadow: 0 5px 14px rgba(49,92,67,.18) !important;
+      }
+      .job-btn:hover:not(.active), .tab-btn:hover:not(.active), .main-tab-button:hover:not(.active), .sub-tab-button:hover:not(.active) {
+        color: var(--primary-color) !important; background: var(--primary-bg) !important; border-color: var(--primary-border) !important;
+      }
+      .sub-tab-button.active { background: var(--green-deep) !important; color: #fff !important; border-color: var(--green-deep) !important; }
+      table { color: var(--text-main); border-color: var(--border-color) !important; border-radius: 12px; overflow: hidden; }
+      th { color: var(--primary-color) !important; background: var(--primary-bg) !important; border-color: var(--border-color) !important; }
+      td { border-color: var(--border-color) !important; }
+      tr:hover td { background: #f6f9f4 !important; }
+      .food-item { border-color: var(--border-color) !important; border-radius: 12px !important; }
+      .food-item:hover { color: var(--primary-color) !important; background: var(--primary-bg) !important; border-color: var(--primary-border) !important; }
+      .food-tooltip { border-color: var(--primary-color) !important; border-radius: 13px !important; }
+      .food-ingredients strong, .food-method { color: var(--primary-color) !important; }
+      .formula-box, .hunter-stat-box {
+        background: linear-gradient(100deg, #edf4e9, #f8faf5) !important;
+        border-color: #dfe9dc !important; color: var(--green-deep) !important;
+      }
+      @media (max-width: 760px) {
+        body { padding: 18px 0 40px !important; }
+        .container { width: min(100% - 28px, 600px) !important; }
+        .header-area h1, .container > h1 { padding: 26px 23px 7px !important; }
+        .header-area .subtitle, .container > .subtitle { padding: 0 23px 23px !important; }
+      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
     </style>
+
 </head>
 <body>
+<div class="container">
+<!-- 메인으로 돌아가기 버튼 -->
 
-    <div class="container">
-        <!-- 메인으로 돌아가기 버튼 -->
-        <a href="index.html" class="back-home">
-            ← 메인으로 돌아가기
-        </a>
+<header class="mf-site-header">
+  <a class="mf-brand" href="index.html"><span class="mf-brand-mark">🌱</span><span><strong>MINEFARM GUIDE</strong><small>귀농 타이쿤 서버 가이드</small></span></a>
+  <nav class="mf-nav" aria-label="사이트 메뉴">
+    <a href="index.html">홈</a>
+    <a href="land.html">영지</a>
+    <a href="rule.html">서버 규칙</a>
+    <a href="jobs.html">직업</a>
+    <a href="shop.html">상점</a>
+    <a href="food.html">요리</a>
+    <a href="hunting.html">사냥·동물</a>
+    <a href="season.html">계절</a>
+    <a href="tool.html">도구</a>
+    <a href="patchlist.html">패치노트</a>
+  </nav>
+</header>
 
-        <h1>요리 도감</h1>
-        <p class="subtitle">오리진피아 서버에서 만나볼 수 있는 다양한 요리 목록입니다.</p>
-        
-        <!-- 1. 메인 요리 -->
-        <div class="category-card">
-            <h2>1. 메인 요리</h2>
-            <div class="food-grid">
-                <div class="food-item">햄버거<div class="food-tooltip"><img src="햄버거.png" alt="햄버거"></div></div>
-                <div class="food-item">치즈버거<div class="food-tooltip"><img src="치즈버거.png" alt="치즈버거"></div></div>
-                <div class="food-item">베이컨 버거<div class="food-tooltip"><img src="베이컨 버거.png" alt="베이컨 버거"></div></div>
-                <div class="food-item">에그 버거<div class="food-tooltip"><img src="에그 버거.png" alt="에그 버거"></div></div>
-                <div class="food-item">피자<div class="food-tooltip"><img src="피자.png" alt="피자"></div></div>
-                <div class="food-item">페페로니 피자<div class="food-tooltip"><img src="페페로니 피자.png" alt="페페로니 피자"></div></div>
-                <div class="food-item">앤초비 피자<div class="food-tooltip"><img src="앤초비 피자.png" alt="앤초비 피자"></div></div>
-                <div class="food-item">타코<div class="food-tooltip"><img src="타코.png" alt="타코"></div></div>
-                <div class="food-item">부리또<div class="food-tooltip"><img src="부리또.png" alt="부리또"></div></div>
-                <div class="food-item">나초<div class="food-tooltip"><img src="나초.png" alt="나초"></div></div>
-                <div class="food-item">아티초크 디프<div class="food-tooltip"><img src="아티초크 디프.png" alt="아티초크 디프"></div></div>
-                <div class="food-item">스파게티<div class="food-tooltip"><img src="스파게티.png" alt="스파게티"></div></div>
-                <div class="food-item">라자냐<div class="food-tooltip"><img src="라자냐.png" alt="라자냐"></div></div>
-                <div class="food-item">라비올리<div class="food-tooltip"><img src="라비올리.png" alt="라비올리"></div></div>
-                <div class="food-item">마카로니 앤 치즈<div class="food-tooltip"><img src="마카로니 앤 치즈.png" alt="마카로니 앤 치즈"></div></div>
-                <div class="food-item">프라이드 치킨<div class="food-tooltip"><img src="프라이드 치킨.png" alt="프라이드 치킨"></div></div>
-                <div class="food-item">생선과 감자 튀김<div class="food-tooltip"><img src="생선과 감자 튀김.png" alt="생선과 감자 튀김"></div></div>
-                <div class="food-item">비프 웰링턴<div class="food-tooltip"><img src="비프 웰링턴.png" alt="비프 웰링턴"></div></div>
-                <div class="food-item">초밥<div class="food-tooltip"><img src="초밥.png" alt="초밥"></div></div>
-                <div class="food-item">캘리포니아 롤<div class="food-tooltip"><img src="캘리포니아 롤.png" alt="캘리포니아 롤"></div></div>
-                <div class="food-item">포 (쌀국수)<div class="food-tooltip"><img src="포 (쌀국수).png" alt="포 (쌀국수)"></div></div>
-                <div class="food-item">라따뚜이<div class="food-tooltip"><img src="라따뚜이.png" alt="라따뚜이"></div></div>
-                <div class="food-item">그릴드 치즈 샌드위치<div class="food-tooltip"><img src="그릴드 치즈 샌드위치.png" alt="그릴드 치즈 샌드위치"></div></div>
-                <div class="food-item">치킨 샌드위치<div class="food-tooltip"><img src="치킨 샌드위치.png" alt="치킨 샌드위치"></div></div>
-                <div class="food-item">베이컨 샌드위치<div class="food-tooltip"><img src="베이컨 샌드위치.png" alt="베이컨 샌드위치"></div></div>
-                <div class="food-item">아이바르 토스트<div class="food-tooltip"><img src="아이바르 토스트.png" alt="아이바르 토스트"></div></div>
-            </div>
-        </div>
-
-        <!-- 2. 아침 식사 -->
-        <div class="category-card">
-            <h2>2. 아침 식사</h2>
-            <div class="food-grid">
-                <div class="food-item">프렌치 토스트<div class="food-tooltip"><img src="프렌치 토스트.png" alt="프렌치 토스트"></div></div>
-                <div class="food-item">토스트<div class="food-tooltip"><img src="토스트.png" alt="토스트"></div></div>
-                <div class="food-item">팬케이크<div class="food-tooltip"><img src="팬케이크.png" alt="팬케이크"></div></div>
-                <div class="food-item">와플<div class="food-tooltip"><img src="와플.png" alt="와플"></div></div>
-                <div class="food-item">베이글과 크림치즈<div class="food-tooltip"><img src="베이글과 크림치즈.png" alt="베이글과 크림치즈"></div></div>
-                <div class="food-item">스크램블 에그<div class="food-tooltip"><img src="스크램블 에그.png" alt="스크램블 에그"></div></div>
-                <div class="food-item">오믈렛<div class="food-tooltip"><img src="오믈렛.png" alt="오믈렛"></div></div>
-                <div class="food-item">베이컨과 달걀<div class="food-tooltip"><img src="베이컨과 달걀.png" alt="베이컨과 달걀"></div></div>
-                <div class="food-item">구운 베이컨<div class="food-tooltip"><img src="구운 베이컨.png" alt="구운 베이컨"></div></div>
-                <div class="food-item">시리얼<div class="food-tooltip"><img src="시리얼.png" alt="시리얼"></div></div>
-                <div class="food-item">오트밀<div class="food-tooltip"><img src="오트밀.png" alt="오트밀"></div></div>
-            </div>
-        </div>
-
-        <!-- 3. 수프, 스튜 -->
-        <div class="category-card">
-            <h2>3. 수프, 스튜 및 샐러드</h2>
-            <div class="food-grid">
-                <div class="food-item">토마토 수프<div class="food-tooltip"><img src="토마토 수프.png" alt="토마토 수프"></div></div>
-                <div class="food-item">호박 수프<div class="food-tooltip"><img src="호박 수프.png" alt="호박 수프"></div></div>
-                <div class="food-item">야채 수프<div class="food-tooltip"><img src="야채 수프.png" alt="야채 수프"></div></div>
-                <div class="food-item">옥수수 차우더<div class="food-tooltip"><img src="옥수수 차우더.png" alt="옥수수 차우더"></div></div>
-                <div class="food-item">비프 스튜<div class="food-tooltip"><img src="비프 스튜.png" alt="비프 스튜"></div></div>
-                <div class="food-item">치킨 누들 수프<div class="food-tooltip"><img src="치킨 누들 수프.png" alt="치킨 누들 수프"></div></div>
-                <div class="food-item">시저 샐러드<div class="food-tooltip"><img src="시저 샐러드.png" alt="시저 샐러드"></div></div>
-                <div class="food-item">과일 샐러드<div class="food-tooltip"><img src="과일 샐러드.png" alt="과일 샐러드"></div></div>
-                <div class="food-item">야채 샐러드<div class="food-tooltip"><img src="야채 샐러드.png" alt="야채 샐러드"></div></div>
-                <div class="food-item">치킨 오이 샐러드<div class="food-tooltip"><img src="치킨 오이 샐러드.png" alt="치킨 오이 샐러드"></div></div>
-                <div class="food-item">구운 감자와 감자 요리<div class="food-tooltip"><img src="구운 감자와 감자 요리.png" alt="구운 감자와 감자 요리"></div></div>
-            </div>
-        </div>
-
-        <!-- 4. 디저트 및 베이커리 -->
-        <div class="category-card">
-            <h2>4. 디저트 및 베이커리</h2>
-            <div class="food-grid">
-                <div class="food-item">사과 파이<div class="food-tooltip"><img src="사과 파이.png" alt="사과 파이"></div></div>
-                <div class="food-item">체리 파이<div class="food-tooltip"><img src="체리 파이.png" alt="체리 파이"></div></div>
-                <div class="food-item">블루베리 파이<div class="food-tooltip"><img src="블루베리 파이.png" alt="블루베리 파이"></div></div>
-                <div class="food-item">호박 파이<div class="food-tooltip"><img src="호박 파이.png" alt="호박 파이"></div></div>
-                <div class="food-item">피칸 파이<div class="food-tooltip"><img src="피칸 파이.png" alt="피칸 파이"></div></div>
-                <div class="food-item">바나나 크림 파이<div class="food-tooltip"><img src="바나나 크림 파이.png" alt="바나나 크림 파이"></div></div>
-                <div class="food-item">너티 쿠키<div class="food-tooltip"><img src="너티 쿠키.png" alt="너티 쿠키"></div></div>
-                <div class="food-item">레이즌 오트밀 쿠키<div class="food-tooltip"><img src="레이즌 오트밀 쿠키.png" alt="레이즌 오트밀 쿠키"></div></div>
-                <div class="food-item">스니커두들<div class="food-tooltip"><img src="스니커두들.png" alt="스니커두들"></div></div>
-                <div class="food-item">바나나 넛 브레드<div class="food-tooltip"><img src="바나나 넛 브레드.png" alt="바나나 넛 브레드"></div></div>
-                <div class="food-item">브라우니<div class="food-tooltip"><img src="브라우니.png" alt="브라우니"></div></div>
-                <div class="food-item">도넛<div class="food-tooltip"><img src="도넛.png" alt="도넛"></div></div>
-                <div class="food-item">추러스<div class="food-tooltip"><img src="추러스.png" alt="추러스"></div></div>
-                <div class="food-item">아몬드 브리틀<div class="food-tooltip"><img src="아몬드 브리틀.png" alt="아몬드 브리틀"></div></div>
-                <div class="food-item">피기 푸딩<div class="food-tooltip"><img src="피기 푸딩.png" alt="피기 푸딩"></div></div>
-                <div class="food-item">스키키 토피 푸딩<div class="food-tooltip"><img src="스키키 토피 푸딩.png" alt="스키키 토피 푸딩"></div></div>
-                <div class="food-item">과일 케이크<div class="food-tooltip"><img src="과일 케이크.png" alt="과일 케이크"></div></div>
-                <div class="food-item">트레첼 타르트<div class="food-tooltip"><img src="트레첼 타르트.png" alt="트레첼 타르트"></div></div>
-                <div class="food-item">트레 레체 케이크<div class="food-tooltip"><img src="트레 레체 케이크.png" alt="트레 레체 케이크"></div></div>
-                <div class="food-item">트라이플<div class="food-tooltip"><img src="트라이플.png" alt="트라이플"></div></div>
-                <div class="food-item">루바브 크리스프<div class="food-tooltip"><img src="루바브 크리스프.png" alt="루바브 크리스프"></div></div>
-                <div class="food-item">레몬 코코넛 바<div class="food-tooltip"><img src="레몬 코코넛 바.png" alt="레몬 코코넛 바"></div></div>
-                <div class="food-item">초콜릿 아이스크림<div class="food-tooltip"><img src="초콜릿 아이스크림.png" alt="초콜릿 아이스크림"></div></div>
-                <div class="food-item">바닐라 아이스크림<div class="food-tooltip"><img src="바닐라 아이스크림.png" alt="바닐라 아이스크림"></div></div>
-                <div class="food-item">키위 셔벗<div class="food-tooltip"><img src="키위 셔벗.png" alt="키위 셔벗"></div></div>
-                <div class="food-item">이튼 메스<div class="food-tooltip"><img src="이튼 메스.png" alt="이튼 메스"></div></div>
-            </div>
-        </div>
-
-        <!-- 5. 음료 및 주류 -->
-        <div class="category-card">
-            <h2>5. 음료 및 주류</h2>
-            <div class="food-grid">
-                <div class="food-item">사과 주스<div class="food-tooltip"><img src="사과 주스.png" alt="사과 주스"></div></div>
-                <div class="food-item">오렌지 주스<div class="food-tooltip"><img src="오렌지 주스.png" alt="오렌지 주스"></div></div>
-                <div class="food-item">포도 주스<div class="food-tooltip"><img src="포도 주스.png" alt="포도 주스"></div></div>
-                <div class="food-item">레모네이드<div class="food-tooltip"><img src="레모네이드.png" alt="레모네이드"></div></div>
-                <div class="food-item">밀크셰이크<div class="food-tooltip"><img src="밀크셰이크.png" alt="밀크셰이크"></div></div>
-                <div class="food-item">두유<div class="food-tooltip"><img src="두유.png" alt="두유"></div></div>
-                <div class="food-item">과일 스무디<div class="food-tooltip"><img src="과일 스무디.png" alt="과일 스무디"></div></div>
-                <div class="food-item">커피<div class="food-tooltip"><img src="커피.png" alt="커피"></div></div>
-                <div class="food-item">차<div class="food-tooltip"><img src="차.png" alt="차"></div></div>
-                <div class="food-item">맥주<div class="food-tooltip"><img src="맥주.png" alt="맥주"></div></div>
-                <div class="food-item">럼<div class="food-tooltip"><img src="럼.png" alt="럼"></div></div>
-                <div class="food-item">와인<div class="food-tooltip"><img src="와인.png" alt="와인"></div></div>
-            </div>
-        </div>
-
-        <!-- 하단 메인으로 돌아가기 버튼 -->
-        <div style="text-align: center; margin-top: 30px;">
-            <a href="index.html" class="back-home">
+<h1>요리 도감</h1>
+<p class="subtitle">마인팜 서버에서 만나볼 수 있는 다양한 요리 목록입니다.</p>
+<!-- 검색창 영역 -->
+<div class="search-container">
+<input class="search-input" id="searchInput" onkeyup="filterFood()" placeholder="🔍 요리 이름 또는 재료를 검색하세요..." type="text"/>
+</div>
+<!-- 검색 결과 없음 안내 -->
+<div id="noResults">검색 결과가 없습니다. 🍳</div>
+<div id="catalogContent">
+<!-- 1. 메인 요리 -->
+<div class="category-card" data-category="메인 요리">
+<h2>1. 메인 요리 (47종)</h2>
+<div class="food-grid">
+<div class="food-item">앤초비 피자<div class="food-tooltip"><img alt="앤초비 피자" src="앤초비 피자.png"/><div class="food-ingredients"><strong>재료 : </strong>반죽 * 1, 앤초비 * 1, 치즈 * 1, 토마토 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">양배추 롤<div class="food-tooltip"><img alt="양배추 롤" src="양배추 롤.png"/><div class="food-ingredients"><strong>재료 : </strong>소고기 * 1, 소금 * 1, 쌀 * 1, 양배추 * 1, 양파 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">부리또<div class="food-tooltip"><img alt="부리또" src="부리또.png"/><div class="food-ingredients"><strong>재료 : </strong>검은콩 * 1, 또띠아 * 1, 쌀 * 1, 토마토 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">까르니따스<div class="food-tooltip"><img alt="까르니따스" src="까르니따스.png"/><div class="food-ingredients"><strong>재료 : </strong>돼지고기 * 1, 또띠아 * 1, 양배추 * 1, 양파 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">캐슈 치킨<div class="food-tooltip"><img alt="캐슈 치킨" src="캐슈 치킨.png"/><div class="food-ingredients"><strong>재료 : </strong>간장 * 1, 당근 * 1, 양배추 * 1, 익힌 닭고기 * 1, 캐슈넛 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">치즈 피자<div class="food-tooltip"><img alt="치즈 피자" src="치즈 피자.png"/><div class="food-ingredients"><strong>재료 : </strong>반죽 * 1, 치즈 * 2, 토마토 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">치킨 앤 덤플링<div class="food-tooltip"><img alt="치킨 앤 덤플링" src="치킨 앤 덤플링.png"/><div class="food-ingredients"><strong>재료 : </strong>고추 * 1, 닭고기 * 1, 반죽 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">치킨 앤 누들<div class="food-tooltip"><img alt="치킨 앤 누들" src="치킨 앤 누들.png"/><div class="food-ingredients"><strong>재료 : </strong>고추 * 1, 닭고기 * 1, 면 * 1, 올리브유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">치킨 앤 라이스<div class="food-tooltip"><img alt="치킨 앤 라이스" src="치킨 앤 라이스.png"/><div class="food-ingredients"><strong>재료 : </strong>고추 * 1, 닭고기 * 1, 쌀 * 1, 올리브유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">칠리 레예노<div class="food-tooltip"><img alt="칠리 레예노" src="칠리 레예노.png"/><div class="food-ingredients"><strong>재료 : </strong>고추 * 1, 달걀 * 1, 밀가루 * 1, 소금 * 1, 올리브유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">치미창가<div class="food-tooltip"><img alt="치미창가" src="치미창가.png"/><div class="food-ingredients"><strong>재료 : </strong>밀가루 * 1, 부리또 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">도핀 포테이토<div class="food-tooltip"><img alt="도핀 포테이토" src="도핀 포테이토.png"/><div class="food-ingredients"><strong>재료 : </strong>물병 * 1, 밀가루 * 1, 버터 * 1, 올리브유 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">에그롤<div class="food-tooltip"><img alt="에그롤" src="에그롤.png"/><div class="food-ingredients"><strong>재료 : </strong>고기 대체재 * 1, 달걀 * 1, 반죽 * 1, 상추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">엔칠라다<div class="food-tooltip"><img alt="엔칠라다" src="엔칠라다.png"/><div class="food-ingredients"><strong>재료 : </strong>고기 대체재 * 1, 또띠아 * 1, 치즈 * 1, 토마토 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">파히타<div class="food-tooltip"><img alt="파히타" src="파히타.png"/><div class="food-ingredients"><strong>재료 : </strong>고기 대체재 * 1, 양파 * 1, 치즈 * 1, 토마토 * 1, 피망 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">프라이드 치킨<div class="food-tooltip"><img alt="프라이드 치킨" src="프라이드 치킨.png"/><div class="food-ingredients"><strong>재료 : </strong>고추 * 1, 닭고기 * 1, 밀가루 * 1, 올리브유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">굴라시<div class="food-tooltip"><img alt="굴라시" src="굴라시.png"/><div class="food-ingredients"><strong>재료 : </strong>돼지고기 * 1, 소고기 * 1, 양배추 * 1, 양파 * 1, 토마토 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">레몬 치킨<div class="food-tooltip"><img alt="레몬 치킨" src="레몬 치킨.png"/><div class="food-ingredients"><strong>재료 : </strong>고추 * 1, 닭고기 * 1, 레몬 * 1, 토마토 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">파인애플 페페로니 피자<div class="food-tooltip"><img alt="파인애플 페페로니 피자" src="파인애플 페페로니 피자.png"/><div class="food-ingredients"><strong>재료 : </strong>반죽 * 1, 치즈 * 1, 토마토 * 1, 파인애플 * 2, 페퍼로니 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">피자<div class="food-tooltip"><img alt="피자" src="피자.png"/><div class="food-ingredients"><strong>재료 : </strong>반죽 * 1, 치즈 * 1, 토마토 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">퀘사디아<div class="food-tooltip"><img alt="퀘사디아" src="퀘사디아.png"/><div class="food-ingredients"><strong>재료 : </strong>닭고기 * 1, 또띠아 * 2, 아보카도 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">키슈<div class="food-tooltip"><img alt="키슈" src="키슈.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 밀가루 * 1, 시금치 * 1, 양파 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">라비올리<div class="food-tooltip"><img alt="라비올리" src="라비올리.png"/><div class="food-ingredients"><strong>재료 : </strong>면 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">비프 스튜<div class="food-tooltip"><img alt="비프 스튜" src="비프 스튜.png"/><div class="food-ingredients"><strong>재료 : </strong>감자 * 1, 당근 * 2, 밀가루 * 1, 소고기 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">소고기 볶음<div class="food-tooltip"><img alt="소고기 볶음" src="소고기 볶음.png"/><div class="food-ingredients"><strong>재료 : </strong>간장 * 1, 당근 * 1, 마늘 * 1, 브로콜리 * 1, 소고기 * 1, 올리브유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">비프 웰링턴<div class="food-tooltip"><img alt="비프 웰링턴" src="비프 웰링턴.png"/><div class="food-ingredients"><strong>재료 : </strong>갈색 버섯 * 1, 겨자 * 1, 달걀 * 1, 밀가루 * 1, 소고기 * 1, 양파 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">코니시 패스티<div class="food-tooltip"><img alt="코니시 패스티" src="코니시 패스티.png"/><div class="food-ingredients"><strong>재료 : </strong>감자 * 1, 루타바가 * 1, 밀가루 * 1, 소고기 * 1, 양파 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">가지 파르미지아노<div class="food-tooltip"><img alt="가지 파르미지아노" src="가지 파르미지아노.png"/><div class="food-ingredients"><strong>재료 : </strong>가지 * 1, 달걀 * 1, 바질 * 1, 빵 * 1, 올리브유 * 1, 치즈 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">피시 앤 칩스<div class="food-tooltip"><img alt="피시 앤 칩스" src="피시 앤 칩스.png"/><div class="food-ingredients"><strong>재료 : </strong>감자 * 1, 밀가루 * 1, 생선 * 1, 소금 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">라타투이<div class="food-tooltip"><img alt="라타투이" src="라타투이.png"/><div class="food-ingredients"><strong>재료 : </strong>가지 * 1, 바질 * 1, 양파 * 1, 올리브유 * 1, 주키니 * 1, 토마토 * 1, 피망 * 1, 호박 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">셰퍼드 파이<div class="food-tooltip"><img alt="셰퍼드 파이" src="셰퍼드 파이.png"/><div class="food-ingredients"><strong>재료 : </strong>감자 * 1, 마늘 * 1, 소고기·양고기 * 1, 소금 * 1, 양파 * 1, 옥수수 * 1, 토마토 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">볶음 요리<div class="food-tooltip"><img alt="볶음 요리" src="볶음 요리.png"/><div class="food-ingredients"><strong>재료 : </strong>당근 * 1, 마늘 * 1, 브로콜리 * 1, 올리브유 * 1, 쪽파 * 1, 피망 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">속을 채운 아티초크<div class="food-tooltip"><img alt="속을 채운 아티초크" src="속을 채운 아티초크.png"/><div class="food-ingredients"><strong>재료 : </strong>레몬 * 1, 빵 * 1, 소금 * 1, 아티초크 * 1, 올리브유 * 1, 치즈 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">속을 채운 포블라노 고추<div class="food-tooltip"><img alt="속을 채운 포블라노 고추" src="속을 채운 포블라노 고추.png"/><div class="food-ingredients"><strong>재료 : </strong>검은콩 * 1, 고추 * 1, 소고기 * 1, 쌀 * 1, 옥수수 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">콤비네이션 피자<div class="food-tooltip"><img alt="콤비네이션 피자" src="콤비네이션 피자.png"/><div class="food-ingredients"><strong>재료 : </strong>고기 대체재 * 1, 반죽 * 1, 올리브 * 1, 치즈 * 1, 토마토 * 1, 피망 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">초밥<div class="food-tooltip"><img alt="초밥" src="초밥.png"/><div class="food-ingredients"><strong>재료 : </strong>생선 * 1, 쌀 * 1, 해초 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">타코<div class="food-tooltip"><img alt="타코" src="타코.png"/><div class="food-ingredients"><strong>재료 : </strong>고기 대체재 * 1, 또띠아 * 1, 살사 * 1, 상추 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">타말레스<div class="food-tooltip"><img alt="타말레스" src="타말레스.png"/><div class="food-ingredients"><strong>재료 : </strong>고추 * 1, 닭고기 * 1, 밀가루 * 1, 소금 * 1, 양파 * 1, 옥수수 껍질 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">빅 브렉퍼스트<div class="food-tooltip"><img alt="빅 브렉퍼스트" src="빅 브렉퍼스트.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 베이컨 * 1, 베이크드 빈스 * 1, 소시지 * 1, 토스트 * 1, 해시 브라운 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">두부 덤플링<div class="food-tooltip"><img alt="두부 덤플링" src="두부 덤플링.png"/><div class="food-ingredients"><strong>재료 : </strong>고추 * 1, 두부 * 1, 반죽 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">토스타다<div class="food-tooltip"><img alt="토스타다" src="토스타다.png"/><div class="food-ingredients"><strong>재료 : </strong>검은콩 * 2, 또띠아 * 1, 상추 * 1, 토마토 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">참치 롤<div class="food-tooltip"><img alt="참치 롤" src="참치 롤.png"/><div class="food-ingredients"><strong>재료 : </strong>말린 켈프 * 1, 쌀 * 1, 양파 * 1, 참치 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">대파 스프<div class="food-tooltip"><img alt="대파 스프" src="대파 스프.png"/><div class="food-ingredients"><strong>재료 : </strong>감자 * 1, 대파 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">호박 스프<div class="food-tooltip"><img alt="호박 스프" src="호박 스프.png"/><div class="food-ingredients"><strong>재료 : </strong>마늘 * 1, 소금 * 1, 양파 * 1, 호박 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">감자 스프<div class="food-tooltip"><img alt="감자 스프" src="감자 스프.png"/><div class="food-ingredients"><strong>재료 : </strong>감자 * 1, 물병 * 1, 밀가루 * 1, 베이컨 * 1, 쪽파 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">네더 와트 스튜<div class="food-tooltip"><img alt="네더 와트 스튜" src="네더 와트 스튜.png"/><div class="food-ingredients"><strong>재료 : </strong>네더 와트 * 1, 뒤틀린 균 * 1, 밀가루 * 1, 진홍빛 균 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">보르시치<div class="food-tooltip"><img alt="보르시치" src="보르시치.png"/><div class="food-ingredients"><strong>재료 : </strong>감자 * 1, 당근 * 1, 마늘 * 1, 물병 * 1, 비트 * 1, 양배추 * 1, 양파 * 1, 토마토 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+</div>
+</div>
+<!-- 2. 간편식 -->
+<div class="category-card" data-category="간편식">
+<h2>2. 간편식 (48종)</h2>
+<div class="food-grid">
+<div class="food-item">베이크드 빈스<div class="food-tooltip"><img alt="베이크드 빈스" src="베이크드 빈스.png"/><div class="food-ingredients"><strong>재료 : </strong>검은콩 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">육포<div class="food-tooltip"><img alt="육포" src="육포.png"/><div class="food-ingredients"><strong>재료 : </strong>소고기 * 1, 소금 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">비트루트 샐러드<div class="food-tooltip"><img alt="비트루트 샐러드" src="비트루트 샐러드.png"/><div class="food-ingredients"><strong>재료 : </strong>레몬 * 1, 비트 * 1, 상추 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">BLT 샌드위치<div class="food-tooltip"><img alt="BLT 샌드위치" src="BLT 샌드위치.png"/><div class="food-ingredients"><strong>재료 : </strong>빵 * 1, 상추 * 1, 익힌 베이컨 * 1, 토마토 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">버터 토스트<div class="food-tooltip"><img alt="버터 토스트" src="버터 토스트.png"/><div class="food-ingredients"><strong>재료 : </strong>버터 * 1, 토스트 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">시저 샐러드<div class="food-tooltip"><img alt="시저 샐러드" src="시저 샐러드.png"/><div class="food-ingredients"><strong>재료 : </strong>마늘 * 1, 상추 * 1, 올리브 * 1, 토스트 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">치즈버거<div class="food-tooltip"><img alt="치즈버거" src="치즈버거.png"/><div class="food-ingredients"><strong>재료 : </strong>빵 * 1, 소고기 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">오이 샐러드<div class="food-tooltip"><img alt="오이 샐러드" src="오이 샐러드.png"/><div class="food-ingredients"><strong>재료 : </strong>상추 * 1, 시금치 * 1, 오이 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">새우 튀김<div class="food-tooltip"><img alt="새우 튀김" src="새우 튀김.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 빵 * 1, 새우 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">감자튀김<div class="food-tooltip"><img alt="감자튀김" src="감자튀김.png"/><div class="food-ingredients"><strong>재료 : </strong>감자 * 1, 소금 * 1, 올리브유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">오징어 튀김<div class="food-tooltip"><img alt="오징어 튀김" src="오징어 튀김.png"/><div class="food-ingredients"><strong>재료 : </strong>레몬 * 1, 밀가루 * 1, 바다 양상추 * 1, 오징어 * 1, 올리브유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">과일 샐러드<div class="food-tooltip"><img alt="과일 샐러드" src="과일 샐러드.png"/><div class="food-ingredients"><strong>재료 : </strong>딸기 * 1, 바나나 * 1, 사과 * 1, 포도 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">그릴드 치즈 샌드위치<div class="food-tooltip"><img alt="그릴드 치즈 샌드위치" src="그릴드 치즈 샌드위치.png"/><div class="food-ingredients"><strong>재료 : </strong>빵 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">굴 구이<div class="food-tooltip"><img alt="굴 구이" src="굴 구이.png"/><div class="food-ingredients"><strong>재료 : </strong>굴 * 1, 레몬 * 1, 마늘 * 1, 소금 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">햄 샌드위치<div class="food-tooltip"><img alt="햄 샌드위치" src="햄 샌드위치.png"/><div class="food-ingredients"><strong>재료 : </strong>빵 * 1, 익힌 돼지고기 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">햄버거<div class="food-tooltip"><img alt="햄버거" src="햄버거.png"/><div class="food-ingredients"><strong>재료 : </strong>빵 * 1, 소고기 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">해시 브라운<div class="food-tooltip"><img alt="해시 브라운" src="해시 브라운.png"/><div class="food-ingredients"><strong>재료 : </strong>감자 * 1, 올리브유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">케일 칩<div class="food-tooltip"><img alt="케일 칩" src="케일 칩.png"/><div class="food-ingredients"><strong>재료 : </strong>소금 * 1, 올리브유 * 1, 케일 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">잎채소 샐러드<div class="food-tooltip"><img alt="잎채소 샐러드" src="잎채소 샐러드.png"/><div class="food-ingredients"><strong>재료 : </strong>상추 * 1, 시금치 * 1, 케일 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">매시드 포테이토<div class="food-tooltip"><img alt="매시드 포테이토" src="매시드 포테이토.png"/><div class="food-ingredients"><strong>재료 : </strong>감자 * 1, 소금 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">어니언 링<div class="food-tooltip"><img alt="어니언 링" src="어니언 링.png"/><div class="food-ingredients"><strong>재료 : </strong>밀가루 * 1, 소금 * 1, 양파 * 1, 올리브유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">피넛 버터 앤 잼<div class="food-tooltip"><img alt="피넛 버터 앤 잼" src="피넛 버터 앤 잼.png"/><div class="food-ingredients"><strong>재료 : </strong>땅콩버터 * 1, 빵 * 1, 잼 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">포크 앤 빈스<div class="food-tooltip"><img alt="포크 앤 빈스" src="포크 앤 빈스.png"/><div class="food-ingredients"><strong>재료 : </strong>검은콩 * 1, 돼지고기 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">돈육포<div class="food-tooltip"><img alt="돈육포" src="돈육포.png"/><div class="food-ingredients"><strong>재료 : </strong>돼지고기 * 1, 소금 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">포테이토 칩<div class="food-tooltip"><img alt="포테이토 칩" src="포테이토 칩.png"/><div class="food-ingredients"><strong>재료 : </strong>감자 * 1, 소금 * 1, 올리브유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">리프라이드 빈스<div class="food-tooltip"><img alt="리프라이드 빈스" src="리프라이드 빈스.png"/><div class="food-ingredients"><strong>재료 : </strong>검은콩 * 2, 고추 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">소스 감자칩<div class="food-tooltip"><img alt="소스 감자칩" src="소스 감자칩.png"/><div class="food-ingredients"><strong>재료 : </strong>감자칩 * 1, 소스 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">스크램블 에그<div class="food-tooltip"><img alt="스크램블 에그" src="스크램블 에그.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">아이바르 토스트<div class="food-tooltip"><img alt="아이바르 토스트" src="아이바르 토스트.png"/><div class="food-ingredients"><strong>재료 : </strong>아이바르 * 1, 토스트 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">아보카도 토스트<div class="food-tooltip"><img alt="아보카도 토스트" src="아보카도 토스트.png"/><div class="food-ingredients"><strong>재료 : </strong>아보카도 * 1, 토스트 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">버터 그린빈 볶음<div class="food-tooltip"><img alt="버터 그린빈 볶음" src="버터 그린빈 볶음.png"/><div class="food-ingredients"><strong>재료 : </strong>그린빈 * 1, 버터 * 1, 생강 * 1, 소금 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">치즈 아스파라거스<div class="food-tooltip"><img alt="치즈 아스파라거스" src="치즈 아스파라거스.png"/><div class="food-ingredients"><strong>재료 : </strong>아스파라거스 * 1, 올리브유 * 1, 치즈 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">구운 가지<div class="food-tooltip"><img alt="구운 가지" src="구운 가지.png"/><div class="food-ingredients"><strong>재료 : </strong>가지 * 1, 마늘 * 1, 소금 * 1, 올리브유 * 1, 파프리카 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">샐러리를 첨가한 피넛 버터<div class="food-tooltip"><img alt="샐러리를 첨가한 피넛 버터" src="샐러리를 첨가한 피넛 버터.png"/><div class="food-ingredients"><strong>재료 : </strong>땅콩버터 * 1, 셀러리 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">구운 아스파라거스<div class="food-tooltip"><img alt="구운 아스파라거스" src="구운 아스파라거스.png"/><div class="food-ingredients"><strong>재료 : </strong>마늘 * 1, 소금 * 1, 아스파라거스 * 1, 올리브유 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">구운 래디시<div class="food-tooltip"><img alt="구운 래디시" src="구운 래디시.png"/><div class="food-ingredients"><strong>재료 : </strong>래디시 * 1, 마늘 * 1, 소금 * 1, 올리브유 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">구운 호박<div class="food-tooltip"><img alt="구운 호박" src="구운 호박.png"/><div class="food-ingredients"><strong>재료 : </strong>마늘 * 1, 소금 * 1, 올리브유 * 1, 호박 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">구운 순무<div class="food-tooltip"><img alt="구운 순무" src="구운 순무.png"/><div class="food-ingredients"><strong>재료 : </strong>마늘 * 1, 소금 * 1, 순무 * 1, 올리브유 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">데친 브로콜리<div class="food-tooltip"><img alt="데친 브로콜리" src="데친 브로콜리.png"/><div class="food-ingredients"><strong>재료 : </strong>물병 * 1, 브로콜리 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">데친 그린빈<div class="food-tooltip"><img alt="데친 그린빈" src="데친 그린빈.png"/><div class="food-ingredients"><strong>재료 : </strong>그린빈 * 1, 물병 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">토스트 샌드위치<div class="food-tooltip"><img alt="토스트 샌드위치" src="토스트 샌드위치.png"/><div class="food-ingredients"><strong>재료 : </strong>버터 토스트 * 1, 빵 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">조개 찜<div class="food-tooltip"><img alt="조개 찜" src="조개 찜.png"/><div class="food-ingredients"><strong>재료 : </strong>마늘 * 1, 버터 * 1, 소금 * 1, 조개 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">게 찜<div class="food-tooltip"><img alt="게 찜" src="게 찜.png"/><div class="food-ingredients"><strong>재료 : </strong>게 * 1, 물병 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">계란 후라이<div class="food-tooltip"><img alt="계란 후라이" src="계란 후라이.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">고구마 튀김<div class="food-tooltip"><img alt="고구마 튀김" src="고구마 튀김.png"/><div class="food-ingredients"><strong>재료 : </strong>고구마 * 1, 소금 * 1, 올리브유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">잼을 바른 토스트<div class="food-tooltip"><img alt="잼을 바른 토스트" src="잼을 바른 토스트.png"/><div class="food-ingredients"><strong>재료 : </strong>잼 * 1, 토스트 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">두부버거<div class="food-tooltip"><img alt="두부버거" src="두부버거.png"/><div class="food-ingredients"><strong>재료 : </strong>두부 * 1, 빵 * 1, 상추 * 1, 양파 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">채소 샐러드<div class="food-tooltip"><img alt="채소 샐러드" src="채소 샐러드.png"/><div class="food-ingredients"><strong>재료 : </strong>당근 * 1, 상추 * 1, 오이 * 1, 옥수수 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+</div>
+</div>
+<!-- 3. 음료 -->
+<div class="category-card" data-category="음료">
+<h2>3. 음료 (26종)</h2>
+<div class="food-grid">
+<div class="food-item">사과 주스<div class="food-tooltip"><img alt="사과 주스" src="사과 주스.png"/><div class="food-ingredients"><strong>재료 : </strong>사과 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">바나나 스무디<div class="food-tooltip"><img alt="바나나 스무디" src="바나나 스무디.png"/><div class="food-ingredients"><strong>재료 : </strong>바나나 * 1, 얼음 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">맥주<div class="food-tooltip"><img alt="맥주" src="맥주.png"/><div class="food-ingredients"><strong>재료 : </strong>보리 * 1, 홉 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">초콜릿 밀크쉐이크<div class="food-tooltip"><img alt="초콜릿 밀크쉐이크" src="초콜릿 밀크쉐이크.png"/><div class="food-ingredients"><strong>재료 : </strong>바닐라 아이스크림 * 1, 우유 * 1, 초콜릿 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">커피<div class="food-tooltip"><img alt="커피" src="커피.png"/><div class="food-ingredients"><strong>재료 : </strong>커피콩 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">크랜베리 주스<div class="food-tooltip"><img alt="크랜베리 주스" src="크랜베리 주스.png"/><div class="food-ingredients"><strong>재료 : </strong>크랜베리 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">과일 스무디<div class="food-tooltip"><img alt="과일 스무디" src="과일 스무디.png"/><div class="food-ingredients"><strong>재료 : </strong>과일 * 3, 얼음 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">포도 주스<div class="food-tooltip"><img alt="포도 주스" src="포도 주스.png"/><div class="food-ingredients"><strong>재료 : </strong>포도 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">오르차타<div class="food-tooltip"><img alt="오르차타" src="오르차타.png"/><div class="food-ingredients"><strong>재료 : </strong>계피 * 1, 라임 * 1, 물병 * 1, 설탕 * 1, 쌀 * 1, 아몬드 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">케일 스무디<div class="food-tooltip"><img alt="케일 스무디" src="케일 스무디.png"/><div class="food-ingredients"><strong>재료 : </strong>망고 * 1, 얼음 * 1, 요거트 * 1, 우유 * 1, 케일 * 1, 토마토 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">레모네이드<div class="food-tooltip"><img alt="레모네이드" src="레모네이드.png"/><div class="food-ingredients"><strong>재료 : </strong>레몬 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">라임에이드<div class="food-tooltip"><img alt="라임에이드" src="라임에이드.png"/><div class="food-ingredients"><strong>재료 : </strong>라임 * 1, 레몬 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">꿀 술<div class="food-tooltip"><img alt="꿀 술" src="꿀 술.png"/><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">멜론 주스<div class="food-tooltip"><img alt="멜론 주스" src="멜론 주스.png"/><div class="food-ingredients"><strong>재료 : </strong>멜론 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">오렌지 주스<div class="food-tooltip"><img alt="오렌지 주스" src="오렌지 주스.png"/><div class="food-ingredients"><strong>재료 : </strong>오렌지 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">파인애플 주스<div class="food-tooltip"><img alt="파인애플 주스" src="파인애플 주스.png"/><div class="food-ingredients"><strong>재료 : </strong>파인애플 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">펌킨 스파이스 라떼<div class="food-tooltip"><img alt="펌킨 스파이스 라떼" src="펌킨 스파이스 라떼.png"/><div class="food-ingredients"><strong>재료 : </strong>설탕 * 1, 우유 * 1, 커피 * 1, 파프리카 * 1, 호박 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">럼주<div class="food-tooltip"><img alt="럼주" src="럼주.png"/><div class="food-ingredients"><strong>재료 : </strong>당밀 * 1, 물병 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">사구아로 선인장 주스<div class="food-tooltip"><img alt="사구아로 선인장 주스" src="사구아로 선인장 주스.png"/><div class="food-ingredients"><strong>재료 : </strong>사구아로 선인장 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">차<div class="food-tooltip"><img alt="차" src="차.png"/><div class="food-ingredients"><strong>재료 : </strong>물병 * 1, 찻잎 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">두유<div class="food-tooltip"><img alt="두유" src="두유.png"/><div class="food-ingredients"><strong>재료 : </strong>콩 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">딸기 스무디<div class="food-tooltip"><img alt="딸기 스무디" src="딸기 스무디.png"/><div class="food-ingredients"><strong>재료 : </strong>딸기 * 1, 얼음 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">토마토 주스<div class="food-tooltip"><img alt="토마토 주스" src="토마토 주스.png"/><div class="food-ingredients"><strong>재료 : </strong>토마토 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">와인<div class="food-tooltip"><img alt="와인" src="와인.png"/><div class="food-ingredients"><strong>재료 : </strong>포도 * 2</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">우유병<div class="food-tooltip"><img alt="우유병" src="우유병.png"/><div class="food-ingredients"><strong>재료 : </strong>우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">물병<div class="food-tooltip"><img alt="물병" src="물병.png"/><div class="food-ingredients"><strong>재료 : </strong>물 양동이 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+</div>
+</div>
+<!-- 4. 디저트 -->
+<div class="category-card" data-category="디저트">
+<h2>4. 디저트 (42종)</h2>
+<div class="food-grid">
+<div class="food-item">아몬드 브리틀<div class="food-tooltip"><img alt="아몬드 브리틀" src="아몬드 브리틀.png"/><div class="food-ingredients"><strong>재료 : </strong>버터 * 1, 설탕 * 2, 아몬드 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">사과 파이<div class="food-tooltip"><img alt="사과 파이" src="사과 파이.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 밀가루 * 1, 반죽 * 1, 사과 * 1, 설탕 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">아티초크 딥<div class="food-tooltip"><img alt="아티초크 딥" src="아티초크 딥.png"/><div class="food-ingredients"><strong>재료 : </strong>아티초크 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">구운 크레이프<div class="food-tooltip"><img alt="구운 크레이프" src="구운 크레이프.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 밀가루 * 1, 시금치 * 1, 우유 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">군고구마<div class="food-tooltip"><img alt="군고구마" src="군고구마.png"/><div class="food-ingredients"><strong>재료 : </strong>고구마 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">구운 얌<div class="food-tooltip"><img alt="구운 얌" src="구운 얌.png"/><div class="food-ingredients"><strong>재료 : </strong>얌 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">바나나 크림 파이<div class="food-tooltip"><img alt="바나나 크림 파이" src="바나나 크림 파이.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 바나나 * 1, 바닐라 * 1, 설탕 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">브라우니<div class="food-tooltip"><img alt="브라우니" src="브라우니.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 밀가루 * 1, 설탕 * 1, 우유 * 1, 초콜릿 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">카라멜<div class="food-tooltip"><img alt="카라멜" src="카라멜.png"/><div class="food-ingredients"><strong>재료 : </strong>설탕 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">팝콘<div class="food-tooltip"><img alt="팝콘" src="팝콘.png"/><div class="food-ingredients"><strong>재료 : </strong>옥수수 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">건포도<div class="food-tooltip"><img alt="건포도" src="건포도.png"/><div class="food-ingredients"><strong>재료 : </strong>포도 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">금귤 정과<div class="food-tooltip"><img alt="금귤 정과" src="금귤 정과.png"/><div class="food-ingredients"><strong>재료 : </strong>금귤 * 7, 꿀병 * 1, 바닐라 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">캔디드 넛<div class="food-tooltip"><img alt="캔디드 넛" src="캔디드 넛.png"/><div class="food-ingredients"><strong>재료 : </strong>견과류 * 2, 설탕 * 2</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">캔디 콘<div class="food-tooltip"><img alt="캔디 콘" src="캔디 콘.png"/><div class="food-ingredients"><strong>재료 : </strong>설탕 * 2, 옥수수 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">체리 파이<div class="food-tooltip"><img alt="체리 파이" src="체리 파이.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 밀가루 * 1, 반죽 * 1, 설탕 * 1, 체리 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">초콜릿<div class="food-tooltip"><img alt="초콜릿" src="초콜릿.png"/><div class="food-ingredients"><strong>재료 : </strong>버터 * 1, 코코아 콩 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">추러스<div class="food-tooltip"><img alt="추러스" src="추러스.png"/><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">망고 아이스크림<div class="food-tooltip"><img alt="망고 아이스크림" src="망고 아이스크림.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 망고 * 1, 설탕 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">머랭<div class="food-tooltip"><img alt="머랭" src="머랭.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 바닐라 * 1, 설탕 * 1, 소금 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">누가<div class="food-tooltip"><img alt="누가" src="누가.png"/><div class="food-ingredients"><strong>재료 : </strong>견과류 * 2, 달걀 * 2, 설탕 * 2</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">피칸 아이스크림<div class="food-tooltip"><img alt="피칸 아이스크림" src="피칸 아이스크림.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 설탕 * 1, 우유 * 1, 피칸 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">피칸 파이<div class="food-tooltip"><img alt="피칸 파이" src="피칸 파이.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 밀가루 * 1, 반죽 * 1, 설탕 * 1, 피칸 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">단백질 바<div class="food-tooltip"><img alt="단백질 바" src="단백질 바.png"/><div class="food-ingredients"><strong>재료 : </strong>견과류 * 2, 설탕 * 1, 소금 * 1, 초콜릿 * 1, 캐러멜 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">펌킨 바<div class="food-tooltip"><img alt="펌킨 바" src="펌킨 바.png"/><div class="food-ingredients"><strong>재료 : </strong>계피 * 1, 달걀 * 1, 밀가루 * 1, 바닐라 * 1, 버터 * 1, 설탕 * 1, 소금 * 1, 호박 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">루바브 파이<div class="food-tooltip"><img alt="루바브 파이" src="루바브 파이.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 루바브 * 1, 밀가루 * 1, 반죽 * 1, 설탕 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">구운 견과류<div class="food-tooltip"><img alt="구운 견과류" src="구운 견과류.png"/><div class="food-ingredients"><strong>재료 : </strong>견과류 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">럼 레이즌 아이스크림<div class="food-tooltip"><img alt="럼 레이즌 아이스크림" src="럼 레이즌 아이스크림.png"/><div class="food-ingredients"><strong>재료 : </strong>건포도 * 1, 달걀 * 1, 럼주 * 1, 설탕 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">살사<div class="food-tooltip"><img alt="살사" src="살사.png"/><div class="food-ingredients"><strong>재료 : </strong>고추 * 1, 라임 * 1, 소금 * 1, 토마토 * 1, 토마틸로 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">초콜릿 아이스크림<div class="food-tooltip"><img alt="초콜릿 아이스크림" src="초콜릿 아이스크림.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 설탕 * 1, 우유 * 1, 초콜릿 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">이튼 메스<div class="food-tooltip"><img alt="이튼 메스" src="이튼 메스.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 딸기 * 1, 설탕 * 1, 휘핑크림 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">피기 푸딩<div class="food-tooltip"><img alt="피기 푸딩" src="피기 푸딩.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 대추야자 * 1, 무화과 * 1, 물병 * 1, 설탕 * 1, 휘핑크림 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">키위 소르베<div class="food-tooltip"><img alt="키위 소르베" src="키위 소르베.png"/><div class="food-ingredients"><strong>재료 : </strong>꿀병 * 1, 키위 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">레몬 코코넛 바<div class="food-tooltip"><img alt="레몬 코코넛 바" src="레몬 코코넛 바.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 레몬 * 1, 밀가루 * 1, 버터 * 1, 설탕 * 1, 코코넛 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">루바브 크리스프<div class="food-tooltip"><img alt="루바브 크리스프" src="루바브 크리스프.png"/><div class="food-ingredients"><strong>재료 : </strong>계피 * 1, 귀리 * 1, 루바브 * 1, 밀가루 * 1, 버터 * 1, 설탕 * 1, 소금 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">스티키 토피 푸딩<div class="food-tooltip"><img alt="스티키 토피 푸딩" src="스티키 토피 푸딩.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 대추야자 * 1, 물병 * 1, 바닐라 * 1, 버터 * 1, 설탕 * 1, 소금 * 1, 휘핑크림 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">트리클 타르트<div class="food-tooltip"><img alt="트리클 타르트" src="트리클 타르트.png"/><div class="food-ingredients"><strong>재료 : </strong>꿀병 * 1, 레몬 * 1, 빵 * 1, 휘핑크림 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">트라이플<div class="food-tooltip"><img alt="트라이플" src="트라이플.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 딸기 * 1, 바닐라 * 1, 버터 * 1, 빵 * 1, 와인 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">딸기 아이스크림<div class="food-tooltip"><img alt="딸기 아이스크림" src="딸기 아이스크림.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 딸기 * 1, 설탕 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">스위트 크레이프<div class="food-tooltip"><img alt="스위트 크레이프" src="스위트 크레이프.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 밀가루 * 1, 설탕 * 1, 우유 * 1, 잼 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">트레일 믹스<div class="food-tooltip"><img alt="트레일 믹스" src="트레일 믹스.png"/><div class="food-ingredients"><strong>재료 : </strong>건포도 * 1, 견과류 * 3, 소금 * 1, 초콜릿 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">바닐라 아이스크림<div class="food-tooltip"><img alt="바닐라 아이스크림" src="바닐라 아이스크림.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 바닐라 * 1, 설탕 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">요거트<div class="food-tooltip"><img alt="요거트" src="요거트.png"/><div class="food-ingredients"><strong>재료 : </strong>딸기 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+</div>
+</div>
+<!-- 5. 베이커리 -->
+<div class="category-card" data-category="베이커리">
+<h2>5. 베이커리 (14종)</h2>
+<div class="food-grid">
+<div class="food-item">바나나 견과류 빵<div class="food-tooltip"><img alt="바나나 견과류 빵" src="바나나 견과류 빵.png"/><div class="food-ingredients"><strong>재료 : </strong>견과류 * 1, 계피 * 1, 밀가루 * 1, 바나나 * 1, 설탕 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">토스트<div class="food-tooltip"><img alt="토스트" src="토스트.png"/><div class="food-ingredients"><strong>재료 : </strong>빵 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">시나몬 롤<div class="food-tooltip"><img alt="시나몬 롤" src="시나몬 롤.png"/><div class="food-ingredients"><strong>재료 : </strong>계피 * 1, 달걀 * 1, 반죽 * 1, 버터 * 1, 설탕 * 1, 소금 * 1, 우유 * 1, 휘핑크림 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">콘브레드<div class="food-tooltip"><img alt="콘브레드" src="콘브레드.png"/><div class="food-ingredients"><strong>재료 : </strong>옥수수 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">크로크마담<div class="food-tooltip"><img alt="크로크마담" src="크로크마담.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 돼지고기 * 1, 밀가루 * 1, 버터 * 1, 빵 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">크로크무슈<div class="food-tooltip"><img alt="크로크무슈" src="크로크무슈.png"/><div class="food-ingredients"><strong>재료 : </strong>돼지고기 * 1, 밀가루 * 1, 버터 * 1, 빵 * 1, 치즈 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">도넛<div class="food-tooltip"><img alt="도넛" src="도넛.png"/><div class="food-ingredients"><strong>재료 : </strong>밀가루 * 2, 설탕 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">마카롱<div class="food-tooltip"><img alt="마카롱" src="마카롱.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 설탕 * 1, 아몬드 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">견과류 쿠키<div class="food-tooltip"><img alt="견과류 쿠키" src="견과류 쿠키.png"/><div class="food-ingredients"><strong>재료 : </strong>견과류 * 2, 밀가루 * 1, 설탕 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">건포도 오트밀 쿠키<div class="food-tooltip"><img alt="건포도 오트밀 쿠키" src="건포도 오트밀 쿠키.png"/><div class="food-ingredients"><strong>재료 : </strong>건포도 * 1, 밀가루 * 1, 설탕 * 1, 오트밀 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">과일 케이크<div class="food-tooltip"><img alt="과일 케이크" src="과일 케이크.png"/><div class="food-ingredients"><strong>재료 : </strong>계피 * 1, 과일 * 1, 달걀 * 1, 레몬 * 1, 설탕 * 1, 소금 * 1, 육두구 * 1, 피칸 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">스콘<div class="food-tooltip"><img alt="스콘" src="스콘.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 밀가루 * 1, 바닐라 * 1, 블루베리 * 1, 설탕 * 1, 소금 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">스니커두들 쿠키<div class="food-tooltip"><img alt="스니커두들 쿠키" src="스니커두들 쿠키.png"/><div class="food-ingredients"><strong>재료 : </strong>계피 * 1, 밀가루 * 1, 설탕 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">트레스 레체스 케이크<div class="food-tooltip"><img alt="트레스 레체스 케이크" src="트레스 레체스 케이크.png"/><div class="food-ingredients"><strong>재료 : </strong>달걀 * 1, 럼주 * 1, 밀가루 * 1, 바닐라 * 1, 설탕 * 1, 우유 * 1, 휘핑크림 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+</div>
+</div>
+<!-- 6. 부재료 -->
+<div class="category-card" data-category="부재료">
+<h2>6. 부재료 (42종)</h2>
+<div class="food-grid">
+<div class="food-item">살구 잼<div class="food-tooltip"><img alt="살구 잼" src="살구 잼.png"/><div class="food-ingredients"><strong>재료 : </strong>살구 * 1, 설탕 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">블랙베리 잼<div class="food-tooltip"><img alt="블랙베리 잼" src="블랙베리 잼.png"/><div class="food-ingredients"><strong>재료 : </strong>블랙베리 * 1, 설탕 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">소금<div class="food-tooltip"><img alt="소금" src="소금.png"/><div class="food-ingredients"><strong>재료 : </strong>물병 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">블루베리 잼<div class="food-tooltip"><img alt="블루베리 잼" src="블루베리 잼.png"/><div class="food-ingredients"><strong>재료 : </strong>블루베리 * 1, 설탕 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">버터<div class="food-tooltip"><img alt="버터" src="버터.png"/><div class="food-ingredients"><strong>재료 : </strong>소금 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">당밀<div class="food-tooltip"><img alt="당밀" src="당밀.png"/><div class="food-ingredients"><strong>재료 : </strong>사탕수수 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">체리 잼<div class="food-tooltip"><img alt="체리 잼" src="체리 잼.png"/><div class="food-ingredients"><strong>재료 : </strong>설탕 * 1, 체리 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">계피나무 원목<div class="food-tooltip"><img alt="계피나무 원목" src="계피나무 원목.png"/><div class="food-ingredients"><strong>재료 : </strong>계피나무 원목 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">익힌 앤초비<div class="food-tooltip"><img alt="익힌 앤초비" src="익힌 앤초비.png"/><div class="food-ingredients"><strong>재료 : </strong>앤초비 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">익힌 베이컨<div class="food-tooltip"><img alt="익힌 베이컨" src="익힌 베이컨.png"/><div class="food-ingredients"><strong>재료 : </strong>베이컨 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">익힌 오징어<div class="food-tooltip"><img alt="익힌 오징어" src="익힌 오징어.png"/><div class="food-ingredients"><strong>재료 : </strong>오징어 * 1 / 발광 오징어 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">익힌 새우<div class="food-tooltip"><img alt="익힌 새우" src="익힌 새우.png"/><div class="food-ingredients"><strong>재료 : </strong>새우 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">익힌 참치<div class="food-tooltip"><img alt="익힌 참치" src="익힌 참치.png"/><div class="food-ingredients"><strong>재료 : </strong>참치 * 1</div><div class="food-method">조합 장소 : 화로/훈연기</div></div></div>
+<div class="food-item">옥수수 껍질<div class="food-tooltip"><img alt="옥수수 껍질" src="옥수수 껍질.png"/><div class="food-ingredients"><strong>재료 : </strong>옥수수 * 4</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">대게 다리<div class="food-tooltip"><img alt="대게 다리" src="대게 다리.png"/><div class="food-ingredients"><strong>재료 : </strong>게 * 1, 마늘 * 1, 버터 * 1, 소금 * 1, 후추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">크림<div class="food-tooltip"><img alt="크림" src="크림.png"/><div class="food-ingredients"><strong>재료 : </strong>라임 * 1, 소금 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">반죽<div class="food-tooltip"><img alt="반죽" src="반죽.png"/><div class="food-ingredients"><strong>재료 : </strong>물병 * 1, 밀가루 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">엘더베리 잼<div class="food-tooltip"><img alt="엘더베리 잼" src="엘더베리 잼.png"/><div class="food-ingredients"><strong>재료 : </strong>설탕 * 1, 엘더베리 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">밀가루<div class="food-tooltip"><img alt="밀가루" src="밀가루.png"/><div class="food-ingredients"><strong>재료 : </strong>밀가루 * 2</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">포도 잼<div class="food-tooltip"><img alt="포도 잼" src="포도 잼.png"/><div class="food-ingredients"><strong>재료 : </strong>설탕 * 1, 포도 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">다진 돼지고기<div class="food-tooltip"><img alt="다진 돼지고기" src="다진 돼지고기.png"/><div class="food-ingredients"><strong>재료 : </strong>돼지고기 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">면<div class="food-tooltip"><img alt="면" src="면.png"/><div class="food-ingredients"><strong>재료 : </strong>물병 * 1, 밀가루 * 1, 소금 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">오트밀<div class="food-tooltip"><img alt="오트밀" src="오트밀.png"/><div class="food-ingredients"><strong>재료 : </strong>귀리 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">올리브유<div class="food-tooltip"><img alt="올리브유" src="올리브유.png"/><div class="food-ingredients"><strong>재료 : </strong>올리브 * 2</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">파프리카<div class="food-tooltip"><img alt="파프리카" src="파프리카.png"/><div class="food-ingredients"><strong>재료 : </strong>고추 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">복숭아 잼<div class="food-tooltip"><img alt="복숭아 잼" src="복숭아 잼.png"/><div class="food-ingredients"><strong>재료 : </strong>복숭아 * 1, 설탕 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">페페로니<div class="food-tooltip"><img alt="페페로니" src="페페로니.png"/><div class="food-ingredients"><strong>재료 : </strong>고추 * 1, 돼지고기 * 1, 소고기 * 1, 파프리카 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">라즈베리 잼<div class="food-tooltip"><img alt="라즈베리 잼" src="라즈베리 잼.png"/><div class="food-ingredients"><strong>재료 : </strong>라즈베리 * 1, 설탕 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">소시지<div class="food-tooltip"><img alt="소시지" src="소시지.png"/><div class="food-ingredients"><strong>재료 : </strong>다진 돼지고기 * 1, 소금 * 1, 파프리카 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">아이바르<div class="food-tooltip"><img alt="아이바르" src="아이바르.png"/><div class="food-ingredients"><strong>재료 : </strong>가지 * 1, 고추 * 1, 마늘 * 1, 소금 * 1, 올리브유 * 1, 피망 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">베이컨<div class="food-tooltip"><img alt="베이컨" src="베이컨.png"/><div class="food-ingredients"><strong>재료 : </strong>돼지고기 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">피넛 버터<div class="food-tooltip"><img alt="피넛 버터" src="피넛 버터.png"/><div class="food-ingredients"><strong>재료 : </strong>땅콩 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">간장<div class="food-tooltip"><img alt="간장" src="간장.png"/><div class="food-ingredients"><strong>재료 : </strong>물병 * 1, 콩 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">국수호박<div class="food-tooltip"><img alt="국수호박" src="국수호박.png"/><div class="food-ingredients"><strong>재료 : </strong>고추 * 1, 올리브유 * 1, 호박 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">쌀밥<div class="food-tooltip"><img alt="쌀밥" src="쌀밥.png"/><div class="food-ingredients"><strong>재료 : </strong>물병 * 1, 소금 * 1, 쌀 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">딸기 잼<div class="food-tooltip"><img alt="딸기 잼" src="딸기 잼.png"/><div class="food-ingredients"><strong>재료 : </strong>딸기 * 1, 설탕 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">껍질 벗겨진 계피나무 원목<div class="food-tooltip"><img alt="껍질 벗겨진 계피나무 원목" src="껍질 벗겨진 계피나무 원목.png"/><div class="food-ingredients"><strong>재료 : </strong>껍질 벗긴 계피나무 원목 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">두부<div class="food-tooltip"><img alt="두부" src="두부.png"/><div class="food-ingredients"><strong>재료 : </strong>물병 * 1, 콩 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">또띠아<div class="food-tooltip"><img alt="또띠아" src="또띠아.png"/><div class="food-ingredients"><strong>재료 : </strong>물병 * 1, 밀가루 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">휘핑크림<div class="food-tooltip"><img alt="휘핑크림" src="휘핑크림.png"/><div class="food-ingredients"><strong>재료 : </strong>바닐라 * 1, 설탕 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">얌 잼<div class="food-tooltip"><img alt="얌 잼" src="얌 잼.png"/><div class="food-ingredients"><strong>재료 : </strong>바닐라 * 1, 얌 * 1, 우유 * 2</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+<div class="food-item">치즈<div class="food-tooltip"><img alt="치즈" src="치즈.png"/><div class="food-ingredients"><strong>재료 : </strong>소금 * 1, 우유 * 1</div><div class="food-method">조합 장소 : 제작대</div></div></div>
+</div>
+</div>
+</div>
+<!-- 하단 메인으로 돌아가기 버튼 -->
+<div style="text-align: center; margin-top: 30px;">
+<a class="back-home" href="index.html">
                 ← 메인으로 돌아가기
             </a>
-        </div>
-    </div>
+</div>
+</div>
+<script>
+        function filterFood() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.category-card');
+            const noResults = document.getElementById('noResults');
+            
+            let totalVisibleItems = 0;
 
+            cards.forEach(card => {
+                const items = card.querySelectorAll('.food-item');
+                let cardHasVisibleItem = false;
+
+                items.forEach(item => {
+                    // 요리 이름뿐 아니라 재료 목록도 함께 검색
+                    const foodName = item.firstChild.textContent.toLowerCase();
+                    const ingredientInfo = item.querySelector('.food-ingredients');
+                    const ingredientText = ingredientInfo
+                        ? ingredientInfo.textContent.toLowerCase()
+                        : '';
+                    if (foodName.includes(filter) || ingredientText.includes(filter)) {
+                        item.style.display = '';
+                        cardHasVisibleItem = true;
+                        totalVisibleItems++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                // 해당 카테고리에 일치하는 항목이 없으면 카드 전체를 숨김
+                if (cardHasVisibleItem) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // 전체 검색 결과가 없을 경우 메시지 표시
+            if (totalVisibleItems === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+        }
+    </script>
 </body>
 </html>

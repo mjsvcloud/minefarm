@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>몬스터 도감 - 오리진피아</title>
+    <title>몬스터 및 동물 도감 - 귀농 타이쿤</title>
     <!-- Tailwind CSS for modern layout utilities -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -12,6 +12,7 @@
             --card-bg: #ffffff;
             --text-main: #0f172a;
             --text-sub: #64748b;
+            --accent-animal: #0284c7; /* 동물 강조 색상 (초록빛) */
             --accent-overworld: #059669; /* 오버월드/메인 강조를 에메랄드로 통일 */
             --accent-nether: #ef4444;
             --accent-end: #8b5cf6;
@@ -156,6 +157,7 @@
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
         }
 
+        .card.animal { border-top: 6px solid var(--accent-animal); }
         .card.overworld { border-top: 6px solid var(--accent-overworld); }
         .card.nether { border-top: 6px solid var(--accent-nether); }
         .card.end { border-top: 6px solid var(--accent-end); }
@@ -176,6 +178,7 @@
             border-radius: 6px;
             font-weight: 700;
         }
+        .badge.animal { background: #e0f2fe; color: #0369a1; }
         .badge.overworld { background: #ecfdf5; color: #065f46; }
         .badge.nether { background: #fee2e2; color: #991b1b; }
         .badge.end { background: #ede9fe; color: #5b21b6; }
@@ -256,27 +259,180 @@
             body { padding: 20px 10px; }
             h1 { font-size: 2rem; }
         }
+    
+/* Shared MINEFARM GUIDE header + page layout */
+:root {
+  --ink:#26352b; --muted:#748077; --green:#315c43; --green-deep:#234432;
+  --green-soft:#eaf1e8; --cream:#f5f7f2; --paper:#fff; --line:#e7ece5;
+  --gold:#d6a85d; --shadow:0 18px 55px rgba(37,57,42,.08);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  min-height:100vh !important; margin:0 !important; padding:30px 20px 56px !important;
+  color:var(--ink) !important;
+  background:radial-gradient(ellipse at 10% 0%,rgba(217,231,207,.55),transparent 34rem),var(--cream) !important;
+  font-family:"Noto Sans KR","Segoe UI",sans-serif !important;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+.container { width:min(1100px,100%) !important; max-width:1100px !important; margin:0 auto !important; }
+.mf-site-header { margin:0 auto 24px; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+.mf-brand { display:flex; align-items:center; gap:10px; color:var(--green); text-decoration:none; flex-shrink:0; }
+.mf-brand-mark { display:grid; place-items:center; width:42px; height:42px; border:1px solid #dce7d8; border-radius:14px; background:#fff; font-size:21px; box-shadow:0 3px 12px rgba(37,57,42,.05); }
+.mf-brand strong { display:block; font-size:13px; font-weight:900; letter-spacing:.045em; line-height:1.3; }
+.mf-brand small { display:block; margin-top:3px; color:var(--muted); font-size:11px; font-weight:600; }
+.mf-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:7px; }
+.mf-nav a { display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding:6px 11px; border:1px solid var(--line); border-radius:999px; color:#59685d; background:rgba(255,255,255,.88); text-decoration:none; font-size:12px; font-weight:750; transition:.18s ease; }
+.mf-nav a:hover,.mf-nav a:focus-visible { color:var(--green-deep); border-color:#cbdacb; background:var(--green-soft); transform:translateY(-1px); outline:none; }
+.back-home { display:inline-flex !important; align-items:center; gap:8px; margin:0 0 20px !important; padding:9px 15px !important; border:1px solid var(--line) !important; border-radius:999px !important; color:var(--green) !important; background:#fff !important; box-shadow:0 3px 12px rgba(37,57,42,.04) !important; font-size:13px !important; font-weight:800 !important; text-decoration:none !important; }
+h1 { margin:0 0 14px !important; padding:34px 26px !important; border-radius:24px !important; color:#fff !important; background:radial-gradient(circle at 88% 15%,rgba(181,201,140,.28),transparent 17rem),linear-gradient(115deg,rgba(27,62,42,.98),rgba(54,102,67,.94)) !important; box-shadow:var(--shadow) !important; font-size:clamp(27px,5vw,40px) !important; font-weight:900 !important; line-height:1.25 !important; letter-spacing:-.055em !important; text-align:center !important; }
+.subtitle { margin:0 0 28px !important; color:var(--muted) !important; font-size:14px !important; line-height:1.7 !important; text-align:center !important; }
+.category-card,.section-card,.rule-card,.system-info-card,.footer-note,.card,.menu-card,.content-card,.content-card,.search-results-section {
+  border:1px solid var(--line) !important; border-radius:18px !important; background:#fff !important; box-shadow:0 8px 24px rgba(37,57,42,.045) !important;
+}
+.category-card:hover,.section-card:hover,.rule-card:hover,.card:hover { border-color:#cbdacb !important; box-shadow:0 12px 28px rgba(37,57,42,.075) !important; }
+.category-card h2,.section-card h2,.rule-card h2,.system-info-card h2,.card h2,.content-title { color:var(--green) !important; }
+.highlight-box,.highlight,.items-list,.formula-box { color:var(--green-deep) !important; background:var(--green-soft) !important; border-color:#d7e4d4 !important; }
+input:focus,select:focus,textarea:focus { border-color:#78977b !important; box-shadow:0 0 0 3px rgba(49,92,67,.12) !important; outline:none; }
+button.active,.tab-btn.active,.main-tab-button.active,.job-btn.active { background:var(--green) !important; border-color:var(--green) !important; color:#fff !important; }
+@media(max-width:760px) {
+ body { padding:20px 12px 40px !important; }
+ .mf-site-header { align-items:flex-start; flex-direction:column; gap:13px; margin-bottom:20px; }
+ .mf-nav { justify-content:flex-start; gap:6px; }
+ .mf-nav a { padding:6px 9px; font-size:11px; }
+ h1 { padding:27px 18px !important; }
+}
+
+</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Shared theme: aligned with index.html -->
+    <style id="index-theme">
+      :root {
+        --bg-color: #f5f7f2; --card-bg: #fff; --text-main: #26352b;
+        --text-sub: #748077; --border-color: #e7ece5; --primary-color: #315c43;
+        --primary-bg: #eaf1e8; --primary-border: #cbdacb; --accent-green: #315c43;
+        --green-deep: #234432; --gold: #d6a85d;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: "Noto Sans KR", sans-serif !important; color: var(--text-main) !important;
+        background: radial-gradient(ellipse at 10% 0%, rgba(217,231,207,.55), transparent 34rem), var(--bg-color) !important;
+        line-height: 1.65; -webkit-font-smoothing: antialiased; padding: 30px 0 56px !important;
+      }
+      .container {
+        width: min(1080px, calc(100% - 40px)) !important;
+        max-width: 1080px !important; margin: 0 auto !important;
+      }
+      .back-home {
+        display: inline-flex !important; align-items: center; gap: 8px;
+        color: var(--text-sub) !important; background: #fff !important;
+        border: 1px solid var(--border-color) !important; border-radius: 999px !important;
+        padding: 9px 16px !important; margin: 0 0 18px !important;
+        box-shadow: 0 2px 8px rgba(37,57,42,.04) !important;
+        font-size: 13px !important; font-weight: 700 !important; transition: .2s ease;
+      }
+      .back-home:hover {
+        color: var(--primary-color) !important; background: var(--primary-bg) !important;
+        border-color: var(--primary-border) !important; transform: translateY(-1px);
+      }
+      .header-area h1, .container > h1 {
+        text-align: left !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+        background: linear-gradient(115deg, rgba(27,62,42,.98), rgba(54,102,67,.94)) !important;
+        border-radius: 22px 22px 0 0; padding: 32px 36px 7px !important; margin: 0 !important;
+        font-size: clamp(27px, 4vw, 38px) !important; line-height: 1.25;
+        font-weight: 900 !important; letter-spacing: -.045em !important;
+        box-shadow: 0 18px 40px rgba(37,57,42,.07);
+      }
+      .header-area .subtitle, .container > .subtitle {
+        text-align: left !important; color: rgba(255,255,255,.78) !important;
+        background: linear-gradient(115deg, rgba(27,62,42,.98), rgba(54,102,67,.94)) !important;
+        border-radius: 0 0 22px 22px; padding: 0 36px 28px !important;
+        margin: 0 0 30px !important; font-size: 14px !important;
+      }
+      .header-area { margin-bottom: 30px !important; }
+      input[type="text"], input[type="search"], .search-input {
+        color: var(--text-main) !important; background: #fff !important;
+        border: 1px solid var(--border-color) !important; border-radius: 13px !important;
+        box-shadow: 0 4px 14px rgba(37,57,42,.035) !important; outline: none;
+      }
+      input[type="text"]:focus, input[type="search"]:focus, .search-input:focus {
+        border-color: #8eaa91 !important; box-shadow: 0 0 0 4px rgba(49,92,67,.10) !important;
+      }
+      .menu-card, .content-card, .card, .category-card, .sub-section, .search-results-section, .formula-box {
+        border: 1px solid var(--border-color) !important; border-radius: 18px !important;
+        box-shadow: 0 10px 28px rgba(37,57,42,.045) !important;
+      }
+      .menu-card, .content-card, .card, .category-card, .sub-section, .search-results-section { background: #fff !important; }
+      .menu-card h2, .content-title, .category-card h2, .sub-section h2, .search-results-section h2 { color: var(--primary-color) !important; }
+      .job-btn, .tab-btn, .main-tab-button, .sub-tab-button { border-radius: 11px !important; transition: .2s ease; }
+      .job-btn.active, .tab-btn.active, .tab-btn:hover, .main-tab-button.active {
+        background: var(--primary-color) !important; color: #fff !important;
+        border-color: var(--primary-color) !important; box-shadow: 0 5px 14px rgba(49,92,67,.18) !important;
+      }
+      .job-btn:hover:not(.active), .tab-btn:hover:not(.active), .main-tab-button:hover:not(.active), .sub-tab-button:hover:not(.active) {
+        color: var(--primary-color) !important; background: var(--primary-bg) !important; border-color: var(--primary-border) !important;
+      }
+      .sub-tab-button.active { background: var(--green-deep) !important; color: #fff !important; border-color: var(--green-deep) !important; }
+      table { color: var(--text-main); border-color: var(--border-color) !important; border-radius: 12px; overflow: hidden; }
+      th { color: var(--primary-color) !important; background: var(--primary-bg) !important; border-color: var(--border-color) !important; }
+      td { border-color: var(--border-color) !important; }
+      tr:hover td { background: #f6f9f4 !important; }
+      .food-item { border-color: var(--border-color) !important; border-radius: 12px !important; }
+      .food-item:hover { color: var(--primary-color) !important; background: var(--primary-bg) !important; border-color: var(--primary-border) !important; }
+      .food-tooltip { border-color: var(--primary-color) !important; border-radius: 13px !important; }
+      .food-ingredients strong, .food-method { color: var(--primary-color) !important; }
+      .formula-box, .hunter-stat-box {
+        background: linear-gradient(100deg, #edf4e9, #f8faf5) !important;
+        border-color: #dfe9dc !important; color: var(--green-deep) !important;
+      }
+      @media (max-width: 760px) {
+        body { padding: 18px 0 40px !important; }
+        .container { width: min(100% - 28px, 600px) !important; }
+        .header-area h1, .container > h1 { padding: 26px 23px 7px !important; }
+        .header-area .subtitle, .container > .subtitle { padding: 0 23px 23px !important; }
+      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
     </style>
+
 </head>
 <body>
 
     <div class="container">
-        <!-- 메인으로 돌아가기 버튼 (원하시는 주소로 href 수정 가능) -->
-        <a href="index.html" class="back-home">
-            ← 메인으로 돌아가기
-        </a>
+        <!-- 메인으로 돌아가기 버튼 -->
+        
+<header class="mf-site-header">
+  <a class="mf-brand" href="index.html"><span class="mf-brand-mark">🌱</span><span><strong>MINEFARM GUIDE</strong><small>귀농 타이쿤 서버 가이드</small></span></a>
+  <nav class="mf-nav" aria-label="사이트 메뉴">
+    <a href="index.html">홈</a>
+    <a href="land.html">영지</a>
+    <a href="rule.html">서버 규칙</a>
+    <a href="jobs.html">직업</a>
+    <a href="shop.html">상점</a>
+    <a href="food.html">요리</a>
+    <a href="hunting.html">사냥·동물</a>
+    <a href="season.html">계절</a>
+    <a href="tool.html">도구</a>
+    <a href="patchlist.html">패치노트</a>
+  </nav>
+</header>
 
-        <h1>몬스터 도감</h1>
-        <p class="subtitle">오버월드, 네더월드, 엔드월드 차원별 몬스터 드롭 및 사냥꾼 추가 보정 확률 안내</p>
+
+        <h1>몬스터 및 동물 도감</h1>
+        <p class="subtitle">동물(우호적 몹), 오버월드, 네더월드, 엔드월드 차원별 드롭 및 사냥꾼 추가 보정 확률 안내</p>
         
         <!-- 검색창 -->
         <div class="search-box">
-            <input type="text" id="searchInput" class="search-input" placeholder="몬스터 이름이나 아이템을 검색해보세요 (예: 좀비, 블레이즈, 셜커)..." onkeyup="filterCards()">
+            <input type="text" id="searchInput" class="search-input" placeholder="동물, 몬스터 이름이나 아이템을 검색해보세요 (예: 소, 좀비, 블레이즈)..." onkeyup="filterCards()">
         </div>
 
         <!-- 카테고리 필터 탭 -->
         <div class="tabs">
             <button class="tab-btn active" onclick="filterCategory('all')">전체 보기</button>
+            <button class="tab-btn" onclick="filterCategory('animal')">동물 (우호적 몹)</button>
             <button class="tab-btn" onclick="filterCategory('overworld')">오버월드 (Overworld)</button>
             <button class="tab-btn" onclick="filterCategory('nether')">네더월드 (Nether)</button>
             <button class="tab-btn" onclick="filterCategory('end')">엔드월드 (End)</button>
@@ -284,6 +440,154 @@
         
         <!-- 카드 그리드 영역 -->
         <div class="grid" id="cardGrid">
+
+            <!-- [동물] 1. 소, 버섯소 -->
+            <div class="card animal" data-category="animal" data-keywords="소 버섯소 가죽 익히지않은쇠고기 쇠고기">
+                <h2>소 & 버섯소 <span class="badge animal">동물</span></h2>
+                <div class="mob-names">소, 버섯소</div>
+                <div class="hunter-stat-box">
+                    <div class="title"><span>사냥꾼 드롭 보정 안내</span><span>적용 방식</span></div>
+                    <div>사냥꾼의 드롭률 판정이 발동했을 때 아래의 확률로 추가 전리품을 획득합니다.</div>
+                </div>
+                <table class="drop-table">
+                    <tr><th>아이템</th><th style="width: 90px; text-align: right;">확률</th></tr>
+                    <tr><td>가죽</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                    <tr><td>익히지 않은 쇠고기</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                </table>
+            </div>
+
+            <!-- [동물] 2. 돼지 -->
+            <div class="card animal" data-category="animal" data-keywords="돼지 익히지않은돼지고기 돼지고기">
+                <h2>돼지 <span class="badge animal">동물</span></h2>
+                <div class="mob-names">돼지</div>
+                <div class="hunter-stat-box">
+                    <div class="title"><span>사냥꾼 드롭 보정 안내</span><span>적용 방식</span></div>
+                    <div>사냥꾼의 드롭률 판정이 발동했을 때 아래의 확률로 추가 전리품을 획득합니다.</div>
+                </div>
+                <table class="drop-table">
+                    <tr><th>아이템</th><th style="width: 90px; text-align: right;">확률</th></tr>
+                    <tr><td>익히지 않은 돼지고기</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                </table>
+            </div>
+
+            <!-- [동물] 3. 양 -->
+            <div class="card animal" data-category="animal" data-keywords="양 하얀색양털 양털 익히지않은양고기 양고기">
+                <h2>양 <span class="badge animal">동물</span></h2>
+                <div class="mob-names">양</div>
+                <div class="hunter-stat-box">
+                    <div class="title"><span>사냥꾼 드롭 보정 안내</span><span>적용 방식</span></div>
+                    <div>사냥꾼의 드롭률 판정이 발동했을 때 아래의 확률로 추가 전리품을 획득합니다.</div>
+                </div>
+                <table class="drop-table">
+                    <tr><th>아이템</th><th style="width: 90px; text-align: right;">확률</th></tr>
+                    <tr><td>하얀색 양털</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                    <tr><td>익히지 않은 양고기</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                </table>
+            </div>
+
+            <!-- [동물] 4. 닭 -->
+            <div class="card animal" data-category="animal" data-keywords="닭 깃털 익히지않은닭고기 닭고기 달걀">
+                <h2>닭 <span class="badge animal">동물</span></h2>
+                <div class="mob-names">닭</div>
+                <div class="hunter-stat-box">
+                    <div class="title"><span>사냥꾼 드롭 보정 안내</span><span>적용 방식</span></div>
+                    <div>사냥꾼의 드롭률 판정이 발동했을 때 아래의 확률로 추가 전리품을 획득합니다.</div>
+                </div>
+                <table class="drop-table">
+                    <tr><th>아이템</th><th style="width: 90px; text-align: right;">확률</th></tr>
+                    <tr><td>깃털</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                    <tr><td>익히지 않은 닭고기</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                    <tr><td>달걀</td><td style="text-align: right;"><span class="rate-tag rate-high">30%</span></td></tr>
+                </table>
+            </div>
+
+            <!-- [동물] 5. 토끼 -->
+            <div class="card animal" data-category="animal" data-keywords="토끼 토기가죽 익히지않은토끼고기 토끼발">
+                <h2>토끼 <span class="badge animal">동물</span></h2>
+                <div class="mob-names">토끼</div>
+                <div class="hunter-stat-box">
+                    <div class="title"><span>사냥꾼 드롭 보정 안내</span><span>적용 방식</span></div>
+                    <div>사냥꾼의 드롭률 판정이 발동했을 때 아래의 확률로 추가 전리품을 획득합니다.</div>
+                </div>
+                <table class="drop-table">
+                    <tr><th>아이템</th><th style="width: 90px; text-align: right;">확률</th></tr>
+                    <tr><td>토끼 가죽</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                    <tr><td>익히지 않은 토끼고기</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                    <tr><td>토끼 발</td><td style="text-align: right;"><span class="rate-tag rate-high">20%</span></td></tr>
+                </table>
+            </div>
+
+            <!-- [동물] 6. 말, 당나귀, 노새, 라마 -->
+            <div class="card animal" data-category="animal" data-keywords="말 당나귀 노새 라마 가죽">
+                <h2>말 / 당나귀 / 노새 / 라마 <span class="badge animal">동물</span></h2>
+                <div class="mob-names">말, 당나귀, 노새, 라마</div>
+                <div class="hunter-stat-box">
+                    <div class="title"><span>사냥꾼 드롭 보정 안내</span><span>적용 방식</span></div>
+                    <div>사냥꾼의 드롭률 판정이 발동했을 때 아래의 확률로 추가 전리품을 획득합니다.</div>
+                </div>
+                <table class="drop-table">
+                    <tr><th>아이템</th><th style="width: 90px; text-align: right;">확률</th></tr>
+                    <tr><td>가죽</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                </table>
+            </div>
+
+            <!-- [동물] 7. 염소 -->
+            <div class="card animal" data-category="animal" data-keywords="염소 염소뿔">
+                <h2>염소 <span class="badge animal">동물</span></h2>
+                <div class="mob-names">염소</div>
+                <div class="hunter-stat-box">
+                    <div class="title"><span>사냥꾼 드롭 보정 안내</span><span>적용 방식</span></div>
+                    <div>사냥꾼의 드롭률 판정이 발동했을 때 아래의 확률로 추가 전리품을 획득합니다.</div>
+                </div>
+                <table class="drop-table">
+                    <tr><th>아이템</th><th style="width: 90px; text-align: right;">확률</th></tr>
+                    <tr><td>염소 뿔</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                </table>
+            </div>
+
+            <!-- [동물] 8. 거북이 -->
+            <div class="card animal" data-category="animal" data-keywords="거북이 해초 거북등딱지조각">
+                <h2>거북이 <span class="badge animal">동물</span></h2>
+                <div class="mob-names">거북이</div>
+                <div class="hunter-stat-box">
+                    <div class="title"><span>사냥꾼 드롭 보정 안내</span><span>적용 방식</span></div>
+                    <div>사냥꾼의 드롭률 판정이 발동했을 때 아래의 확률로 추가 전리품을 획득합니다.</div>
+                </div>
+                <table class="drop-table">
+                    <tr><th>아이템</th><th style="width: 90px; text-align: right;">확률</th></tr>
+                    <tr><td>해초</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                    <tr><td>거북 등딱지 조각</td><td style="text-align: right;"><span class="rate-tag rate-high">30%</span></td></tr>
+                </table>
+            </div>
+
+            <!-- [동물] 9. 아르마딜로 -->
+            <div class="card animal" data-category="animal" data-keywords="아르마딜로 아르마딜로인갑">
+                <h2>아르마딜로 <span class="badge animal">동물</span></h2>
+                <div class="mob-names">아르마딜로</div>
+                <div class="hunter-stat-box">
+                    <div class="title"><span>사냥꾼 드롭 보정 안내</span><span>적용 방식</span></div>
+                    <div>사냥꾼의 드롭률 판정이 발동했을 때 아래의 확률로 추가 전리품을 획득합니다.</div>
+                </div>
+                <table class="drop-table">
+                    <tr><th>아이템</th><th style="width: 90px; text-align: right;">확률</th></tr>
+                    <tr><td>아르마딜로 인갑</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                </table>
+            </div>
+
+            <!-- [동물] 10. 벌 -->
+            <div class="card animal" data-category="animal" data-keywords="벌 벌집조각">
+                <h2>벌 <span class="badge animal">동물</span></h2>
+                <div class="mob-names">벌</div>
+                <div class="hunter-stat-box">
+                    <div class="title"><span>사냥꾼 드롭 보정 안내</span><span>적용 방식</span></div>
+                    <div>사냥꾼의 드롭률 판정이 발동했을 때 아래의 확률로 추가 전리품을 획득합니다.</div>
+                </div>
+                <table class="drop-table">
+                    <tr><th>아이템</th><th style="width: 90px; text-align: right;">확률</th></tr>
+                    <tr><td>벌집 조각</td><td style="text-align: right;"><span class="rate-tag rate-100">100% (기본)</span></td></tr>
+                </table>
+            </div>
+
 
             <!-- [오버월드] 1. 좀비 계열 -->
             <div class="card overworld" data-category="overworld" data-keywords="좀비 주민좀비 허스크 드라우드 썩은살점 철주괴 당근 감자">
